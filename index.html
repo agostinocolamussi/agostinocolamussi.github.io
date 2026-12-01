@@ -69,7 +69,7 @@
   <!-- Font e icone -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;700&family=Nunito+Sans:wght@400;600;700;900&family=Sriracha&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;700&family=Nunito+Sans:wght@400;600;700;900&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="assets/css/style.css">
@@ -256,15 +256,15 @@
   <main id="main">
     <!-- Hero -->
     <section id="home" class="section hero">
-      <div class="hero__triangle hero__triangle--grande" aria-hidden="true"></div>
-      <div class="hero__triangle hero__triangle--piccolo" aria-hidden="true"></div>
-      <div class="hero__shape hero__shape--left" aria-hidden="true"></div>
-      <div class="hero__shape hero__shape--right" aria-hidden="true"></div>
+      <div class="hero__triangle hero__triangle--grande" data-parallax="0.15" aria-hidden="true"></div>
+      <div class="hero__triangle hero__triangle--piccolo" data-parallax="0.2" aria-hidden="true"></div>
+      <div class="hero__shape hero__shape--left" data-parallax="0.2" aria-hidden="true"></div>
+      <div class="hero__shape hero__shape--right" data-parallax="-0.1" aria-hidden="true"></div>
       <canvas class="particles" data-colors="#ffffff,#22c8e5" aria-hidden="true"></canvas>
 
       <div class="hero__content">
         <p class="eyebrow eyebrow--ciano"><span class="eyebrow__accent">Agostino Colamussi</span> <i class="material-icons" aria-hidden="true">expand_more</i></p>
-        <h1 class="hero__title">Web<br>&amp;<br>Software<br>developer</h1>
+        <h1 class="hero__title"><span class="hero__line">Web</span><span class="hero__line">&amp;</span><span class="hero__line">Software</span><span class="hero__line">developer</span></h1>
         <p class="hero__tagline">Turning ideas into products that work.</p>
         <p class="section-text">Sviluppatore software (Angular, serverless, AI applicata) con 5+ anni di esperienza in soluzioni digitali per la Pubblica Amministrazione: automazione dei processi e usabilità.</p>
         <ul class="hero__proof" aria-label="In sintesi">
@@ -274,7 +274,7 @@
         </ul>
         <div class="hero__actions">
           <a class="btn btn--ciano" href="#contact">Contattami ora</a>
-          <a class="btn btn--outline" href="#services">Scopri di più</a>
+          <a class="btn btn--outline" href="#services">Scopri i servizi</a>
         </div>
       </div>
     </section>
@@ -300,7 +300,7 @@
             <i class="material-icons" aria-hidden="true">offline_bolt</i> Sistemi basati su LLM e vLLM: pre-compilazione automatica delle pratiche, estrazione e interpretazione di dati da documenti, sistemi RAG e leggero fine-tuning.<br>
             <i class="material-icons" aria-hidden="true">touch_app</i> Form dinamico “one-click”, anche a partire dalla scansione di una pratica cartacea.
           </p>
-          <a class="btn btn--viola panel__cta" href="#approach">Continua ad Esplorare</a>
+          <a class="btn btn--viola panel__cta" href="#approach">Come lavoro</a>
         </article>
       </div>
     </section>
@@ -340,7 +340,7 @@
         </div>
 
         <div class="approach__cta">
-          <a class="btn btn--viola" href="#skills">Mostrami di più</a>
+          <a class="btn btn--viola" href="#skills">Vedi le competenze</a>
         </div>
       </div>
     </section>
@@ -349,7 +349,7 @@
     <section id="skills" class="section skills">
       <div class="section__inner" data-reveal>
         <p class="eyebrow eyebrow--viola">My <span class="eyebrow__accent">Ability</span> <i class="material-icons" aria-hidden="true">star</i></p>
-        <h2 class="section-title section-title--grande">Skills</h2>
+        <h2 class="section-title section-title--enorme">Skills</h2>
         <ul class="skills__list">
           <li><i class="material-icons" aria-hidden="true">arrow_right</i> Frontend: Angular, Angular Material, PrimeNG, TailwindCSS, Bootstrap Italia</li>
           <li><i class="material-icons" aria-hidden="true">arrow_right</i> Capacitor (PWA e app mobile) e accessibilità digitale (AGID, WCAG)</li>
@@ -362,6 +362,9 @@
           <li><i class="material-icons" aria-hidden="true">arrow_right</i> Git, GitHub, VS Code</li>
           <li><i class="material-icons" aria-hidden="true">arrow_right</i> Linux lover 🖤</li>
         </ul>
+        <div class="skills__cta">
+          <a class="btn btn--ciano" href="#about">Chi sono</a>
+        </div>
       </div>
     </section>
 
@@ -369,7 +372,7 @@
     <section id="about" class="section about">
       <div class="section__inner" data-reveal>
         <p class="eyebrow">Quick <span class="eyebrow__accent">Answers</span> <i class="material-icons" aria-hidden="true">help_outline</i></p>
-        <h2 class="section-title section-title--grande">About me</h2>
+        <h2 class="section-title section-title--enorme">About me</h2>
         <div class="faq">
           <article class="faq__item">
             <h3 class="faq__question">Chi è Agostino Colamussi?</h3>
@@ -399,6 +402,9 @@
             <h3 class="faq__question">Come posso contattarlo?</h3>
             <p class="faq__answer">Dalla sezione contatti di questa pagina: modulo di contatto, WhatsApp, LinkedIn, email o Telegram.</p>
           </article>
+        </div>
+        <div class="about__cta">
+          <a class="btn btn--ciano" href="#contact">Contact me</a>
         </div>
       </div>
     </section>
@@ -436,6 +442,13 @@
     <p>© 2026 Agostino Colamussi · Sviluppatore software · Rutigliano (Bari), Puglia</p>
     <p><a href="https://www.linkedin.com/in/agostino-colamussi/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/agostinocolamussi" target="_blank" rel="noopener">GitHub</a> · Ultimo aggiornamento: dicembre 2026</p>
   </footer>
+
+  <!-- Effetto "viaggio nel tempo" mostrato durante lo scroll dei pulsanti -->
+  <div class="time-travel" aria-hidden="true">
+    <canvas class="time-travel__canvas"></canvas>
+    <div class="time-travel__flash"></div>
+    <div class="time-travel__speed"><span class="time-travel__value">00</span><span class="time-travel__unit">MPH</span></div>
+  </div>
 
   <script src="assets/js/main.js" defer></script>
 </body>
