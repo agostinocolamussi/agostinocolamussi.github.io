@@ -7,7 +7,7 @@
 :root {
   --colore-ciano: #22c8e5;
   --colore-viola: #82009f;
-  --colore-testo: rgba(255, 255, 255, 0.5);
+  --colore-testo: rgba(255, 255, 255, 0.74);
   --colore-titolo: #fff;
   --font-titoli: "Nunito Sans", "Segoe UI", Arial, sans-serif;
   --font-testo: "Inconsolata", "Courier New", monospace;
@@ -1111,3 +1111,66 @@ textarea.contact-form__field {
     display: none;
   }
 }
+
+/* ---- Revisione leggibilità (occhio umano) ---- */
+.site-nav { transition: background 0.3s, backdrop-filter 0.3s, padding 0.3s; }
+.site-nav.is-scrolled {
+  padding-block: 10px;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.site-nav a { color: rgba(255, 255, 255, 0.85); }
+
+/* Icone dei paragrafi: sopra il testo, centrate, non incollate alla prima riga */
+.section-text > .material-icons:first-child {
+  display: block;
+  margin: 0 auto 12px;
+  font-size: 34px;
+  color: var(--colore-ciano);
+}
+.section-text--seguito { margin-top: 24px; }
+
+/* Skills: griglia a due colonne, testo allineato a sinistra */
+.skills__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 40px;
+  max-width: 1000px;
+  text-align: left;
+}
+.skills__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border-left: 3px solid var(--colore-viola);
+}
+.skills__list .material-icons { flex: none; color: var(--colore-ciano); }
+.skills { padding-top: 140px; }
+.skills__cta { margin-top: 50px; }
+
+/* FAQ: l'ultima domanda dispari occupa tutta la riga */
+.faq__item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.about { padding-top: 40px; }
+
+/* Hero: leggibilità del testo sopra le forme colorate */
+.hero__content .section-text,
+.hero__tagline {
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 0 8px #000, 0 0 18px #000, 0 1px 2px #000;
+}
+.hero__proof li, .hero__proof span { background-color: rgba(0, 0, 0, 0.55); }
+
+@media (max-width: 1024px) {
+  .skills__list { grid-template-columns: 1fr; }
+}
+@media (max-width: 777px) {
+  .hero__content { padding-inline: 14px; }
+  .hero__content .section-text { background: rgba(0, 0, 0, 0.45); padding: 10px 12px; border-radius: 6px; }
+}
+
+/* Accento viola più chiaro dove il testo sta su sfondo scuro (contrasto) */
+.eyebrow--viola .eyebrow__accent { color: #d36bf0; }

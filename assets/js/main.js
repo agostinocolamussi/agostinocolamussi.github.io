@@ -321,3 +321,11 @@
     });
   }
 })();
+
+(function () {
+  var nav = document.querySelector('.site-nav');
+  if (!nav) return;
+  function aggiorna() { nav.classList.toggle('is-scrolled', window.scrollY > 40); }
+  window.addEventListener('scroll', aggiorna, { passive: true });
+  aggiorna();
+})();
