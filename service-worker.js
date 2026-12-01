@@ -1,24 +1,48 @@
-var cacheName = 'pwa-agostinocolamussi.github.io';
-var filesToCache = [
-'/',
-'/index.html',
-'/contenuti/cache/min/1/bc0a64c3a966c0b6843a9753a0438227.css',
-'/contenuti/cache/min/1/c51b64b9e13c6db0ef718482620d736f.js',
-'/favicon.ico'
-]; 
-/* Avvia il Service Worker e Memorizza il contenuto nella cache */
-self.addEventListener('install', function(e) {
-e.waitUntil(
-caches.open(cacheName).then(function(cache) {
-return cache.addAll(filesToCache);
-})
-);
-}); 
-/* Serve i Contenuti Memorizzati quando sei Offline */
-self.addEventListener('fetch', function(e) {
-  e.respondWith(
-  caches.match(e.request).then(function(response) {
-  return response || fetch(e.request);
-  })
+/* Service worker: "prima la rete", con la cache come riserva offline.
+   Cambia VERSIONE_CACHE quando aggiungi o rinomini file da tenere offline. */
+var VERSIONE_CACHE = 'colamussi-v2';
+var FILE_OFFLINE = [
+  '/',
+  '/index.html',
+  '/assets/css/style.css',
+  '/assets/js/main.js',
+  '/assets/img/logo-nav.png',
+  '/assets/img/hero-left.jpg',
+  '/assets/img/hero-right.jpg',
+  '/assets/img/approach-bg.jpg',
+  '/favicon.ico'
+];
+
+self.addEventListener('install', function (evento) {
+  self.skipWaiting();
+  evento.waitUntil(
+    caches.open(VERSIONE_CACHE).then(function (cache) {
+      return cache.addAll(FILE_OFFLINE);
+    })
   );
-  });
+});
+
+self.addEventListener('activate', function (evento) {
+  evento.waitUntil(
+    caches.keys().then(function (nomi) {
+      return Promise.all(
+        nomi.filter(function (nome) { return nome !== VERSIONE_CACHE; })
+          .map(function (nome) { return caches.delete(nome); })
+      );
+    }).then(function () { return self.clients.claim(); })
+  );
+});
+
+self.addEventListener('fetch', function (evento) {
+  var richiesta = evento.request;
+  if (richiesta.method !== 'GET' || new URL(richiesta.url).origin !== self.location.origin) return;
+  evento.respondWith(
+    fetch(richiesta).then(function (risposta) {
+      var copia = risposta.clone();
+      caches.open(VERSIONE_CACHE).then(function (cache) { cache.put(richiesta, copia); });
+      return risposta;
+    }).catch(function () {
+      return caches.match(richiesta);
+    })
+  );
+});
