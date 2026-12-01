@@ -1174,3 +1174,20 @@ textarea.contact-form__field {
 
 /* Accento viola più chiaro dove il testo sta su sfondo scuro (contrasto) */
 .eyebrow--viola .eyebrow__accent { color: #d36bf0; }
+
+/* ---- Mobile first: tocco, leggibilità, lunghezza pagina ---- */
+@media (max-width: 777px) {
+  :root { --t-testo: 15px; --t-testo-lh: 23px; }
+  .section-text, .faq__answer, .skills__list li { font-size: 15px; line-height: 23px; }
+  .faq__question { font-size: 16px; }
+  .site-nav__link--secondaria { display: inline-block; }
+  .site-nav__links { gap: 14px; }
+  .site-nav__link { font-size: 14px; padding: 10px 4px; }
+  .skills { padding-top: 90px; padding-bottom: 70px; }
+  .about { padding-bottom: 70px; padding-top: 20px; }
+  .contact { min-height: 0; }
+  .btn { min-height: 48px; }
+  .faq { gap: 16px; margin-top: 36px; }
+  .faq__item { padding: 18px 18px; }
+  .skills__list { gap: 10px; margin-top: 30px; }
+}
