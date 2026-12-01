@@ -105,6 +105,15 @@
     document.querySelectorAll(".particles").forEach(avviaParticelle);
   }
 
+  /* ---------- Logo: al click/tocco mostra il nome per qualche secondo ---------- */
+  var logo = document.querySelector(".site-nav__logo");
+  if (logo) {
+    logo.addEventListener("click", function () {
+      logo.classList.add("is-open");
+      setTimeout(function () { logo.classList.remove("is-open"); }, 3000);
+    });
+  }
+
   /* ---------- Service worker (PWA) ---------- */
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {
