@@ -1078,16 +1078,7 @@ textarea.contact-form__field {
   text-shadow: 0 0 14px #22c8e5, 0 0 30px #22c8e5;
 }
 
-/* La sezione "materializza" all'arrivo */
-.is-arriving > .section__inner,
-.is-arriving .hero__content {
-  animation: time-travel-arrivo 0.9s ease-out;
-}
-
-@keyframes time-travel-arrivo {
-  from { opacity: 0.15; filter: blur(8px) brightness(2.2); scale: 1.04; }
-  to { opacity: 1; filter: none; scale: 1; }
-}
+/* All'arrivo il contenuto resta sempre visibile: nessuna animazione che lo nasconda e lo rimostri */
 
 @media (max-width: 777px) {
   .time-travel__value {

@@ -1,6 +1,6 @@
 /* Service worker: "prima la rete", con la cache come riserva offline.
    Cambia VERSIONE_CACHE quando aggiungi o rinomini file da tenere offline. */
-var VERSIONE_CACHE = 'colamussi-v5';
+var VERSIONE_CACHE = 'colamussi-v6';
 var FILE_OFFLINE = [
   '/',
   '/index.html',

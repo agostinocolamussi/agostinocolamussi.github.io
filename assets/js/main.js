@@ -141,15 +141,22 @@
     return Math.max(0, Math.round(el.getBoundingClientRect().top + window.pageYOffset));
   }
 
+  /* Mostra subito gli elementi con comparsa allo scroll, così all'arrivo il testo è già lì */
+  function mostraTutto() {
+    document.querySelectorAll("[data-reveal]:not(.is-visible)").forEach(function (el) {
+      el.classList.add("is-visible");
+    });
+  }
+
   function concludi(destinazione, hash) {
+    mostraTutto();
     if (history.replaceState) history.replaceState(null, "", hash);
     destinazione.setAttribute("tabindex", "-1");
     destinazione.focus({ preventScroll: true });
-    destinazione.classList.add("is-arriving");
-    setTimeout(function () { destinazione.classList.remove("is-arriving"); }, 1000);
   }
 
   function avviaViaggio(destinazione, hash) {
+    mostraTutto();
     var canvas = viaggio.querySelector(".time-travel__canvas");
     var ctx = canvas.getContext("2d");
     var lampo = viaggio.querySelector(".time-travel__flash");
